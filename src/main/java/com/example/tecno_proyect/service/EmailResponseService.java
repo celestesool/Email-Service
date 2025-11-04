@@ -282,4 +282,925 @@ public class EmailResponseService {
 
         return response.toString();
     }
+
+    // Métodos para clientes adicionales
+    public String formatSearchClienteSuccess(Client cliente, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" BÚSQUEDA EXITOSA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("   • Nombre: ").append(cliente.getName()).append("\n");
+        response.append("   • Email: ").append(cliente.getEmail()).append("\n");
+        response.append("   • Teléfono: ").append(cliente.getPhone()).append("\n");
+        response.append("   • Dirección: ").append(cliente.getAddress()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchClienteNotFound(String identificador, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró cliente con identificador: ").append(identificador).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateClienteSuccess(Client cliente, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" ACTUALIZACIÓN EXITOSA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("   • Nombre: ").append(cliente.getName()).append("\n");
+        response.append("   • Email: ").append(cliente.getEmail()).append("\n");
+        response.append("   • Teléfono: ").append(cliente.getPhone()).append("\n");
+        response.append("   • Dirección: ").append(cliente.getAddress()).append("\n");
+        return response.toString();
+    }
+
+    public String formatDeleteClienteSuccess(String identificador, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" ELIMINACIÓN EXITOSA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("El cliente '").append(identificador).append("' ha sido eliminado correctamente.\n");
+        return response.toString();
+    }
+
+    public String formatListClientesConProyectosResponse(List<Client> clientes, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CLIENTES CON PROYECTOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(clientes.size()).append("\n\n");
+        for (Client cliente : clientes) {
+            response.append("   • ").append(cliente.getName()).append(" (").append(cliente.getEmail()).append(")\n");
+        }
+        return response.toString();
+    }
+
+    public String formatEstadisticasClientesResponse(String estadisticas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" ESTADÍSTICAS DE CLIENTES\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append(estadisticas).append("\n");
+        return response.toString();
+    }
+
+    // Métodos para tareas
+    public String formatListTareasResponse(List<?> tareas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" LISTADO DE TAREAS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(tareas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchTareaSuccess(Object tarea, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREA ENCONTRADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append(tarea.toString()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchTareaNotFound(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREA NO ENCONTRADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró tarea con ID: ").append(id).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertTareaSuccess(Object tarea, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREA INSERTADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateTareaSuccess(Object tarea, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREA ACTUALIZADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatDeleteTareaSuccess(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREA ELIMINADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Tarea con ID ").append(id).append(" eliminada.\n");
+        return response.toString();
+    }
+
+    public String formatListTareasPorCronogramaResponse(List<?> tareas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREAS POR CRONOGRAMA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(tareas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListTareasPorUsuarioResponse(List<?> tareas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREAS POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(tareas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListTareasActivasResponse(List<?> tareas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREAS ACTIVAS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(tareas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListTareasCompletadasResponse(List<?> tareas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREAS COMPLETADAS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(tareas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListTareasPendientesResponse(List<?> tareas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TAREAS PENDIENTES\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(tareas.size()).append("\n");
+        return response.toString();
+    }
+
+    // Métodos genéricos para otros modelos
+    public String formatListCronogramasResponse(List<?> cronogramas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMAS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cronogramas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchCronogramaSuccess(Object cronograma, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMA ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchCronogramaNotFound(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMA NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró cronograma con ID: ").append(id).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertCronogramaSuccess(Object cronograma, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMA INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateCronogramaSuccess(Object cronograma, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMA ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListCronogramasPorProyectoResponse(List<?> cronogramas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMAS POR PROYECTO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cronogramas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListCronogramasPorUsuarioResponse(List<?> cronogramas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMAS POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cronogramas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListCronogramasActivosResponse(List<?> cronogramas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMAS ACTIVOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cronogramas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListCronogramasCompletadosResponse(List<?> cronogramas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CRONOGRAMAS COMPLETADOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cronogramas.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListProyectosResponse(List<?> proyectos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(proyectos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertProyectoSuccess(Object proyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTO INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchProyectoSuccess(Object proyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchProyectoNotFound(String nombre, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTO NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró proyecto: ").append(nombre).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateProyectoSuccess(Object proyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTO ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListProyectosPorClienteResponse(List<?> proyectos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTOS POR CLIENTE\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(proyectos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListProyectosPorUsuarioResponse(List<?> proyectos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTOS POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(proyectos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListProyectosPorEstadoResponse(List<?> proyectos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTOS POR ESTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(proyectos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatEstadisticasProyectosResponse(String estadisticas, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" ESTADÍSTICAS DE PROYECTOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append(estadisticas).append("\n");
+        return response.toString();
+    }
+
+    // Métodos para usuarios
+    public String formatListUsuariosResponse(List<?> usuarios, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(usuarios.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchUsuarioSuccess(Object usuario, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchUsuarioNotFound(String identificador, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIO NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró usuario: ").append(identificador).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertUsuarioSuccess(Object usuario, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIO INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateUsuarioSuccess(Object usuario, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIO ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatDeleteUsuarioSuccess(String identificador, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIO ELIMINADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Usuario '").append(identificador).append("' eliminado.\n");
+        return response.toString();
+    }
+
+    public String formatListUsuariosPorRolResponse(List<?> usuarios, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" USUARIOS POR ROL\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(usuarios.size()).append("\n");
+        return response.toString();
+    }
+
+    // Métodos para cotizaciones
+    public String formatListCotizacionesResponse(List<?> cotizaciones, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIONES\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cotizaciones.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchCotizacionSuccess(Object cotizacion, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN ENCONTRADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchCotizacionNotFound(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN NO ENCONTRADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró cotización con ID: ").append(id).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertCotizacionSuccess(Object cotizacion, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN INSERTADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateCotizacionSuccess(Object cotizacion, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN ACTUALIZADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatDeleteCotizacionSuccess(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN ELIMINADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Cotización con ID ").append(id).append(" eliminada.\n");
+        return response.toString();
+    }
+
+    public String formatListCotizacionesPorProyectoResponse(List<?> cotizaciones, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIONES POR PROYECTO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cotizaciones.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListCotizacionesPorUsuarioResponse(List<?> cotizaciones, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIONES POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cotizaciones.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListCotizacionesPorTipoMetroResponse(List<?> cotizaciones, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIONES POR TIPO METRO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(cotizaciones.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatTotalCotizacionesAprobadasResponse(java.math.BigDecimal total, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TOTAL COTIZACIONES APROBADAS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(total).append("\n");
+        return response.toString();
+    }
+
+    public String formatCalcularTotalCotizacionResponse(java.math.BigDecimal total, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CÁLCULO TOTAL COTIZACIÓN\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(total).append("\n");
+        return response.toString();
+    }
+
+    public String formatAprobarCotizacionSuccess(Object cotizacion, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN APROBADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatRechazarCotizacionSuccess(Object cotizacion, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" COTIZACIÓN RECHAZADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    // Métodos para diseños
+    public String formatListDisenosResponse(List<?> disenos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(disenos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchDisenoSuccess(Object diseno, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchDisenoNotFound(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró diseño con ID: ").append(id).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertDisenoSuccess(Object diseno, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateDisenoSuccess(Object diseno, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatDeleteDisenoSuccess(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO ELIMINADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Diseño con ID ").append(id).append(" eliminado.\n");
+        return response.toString();
+    }
+
+    public String formatListDisenosPorUsuarioResponse(List<?> disenos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑOS POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(disenos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListDisenosAprobadosResponse(List<?> disenos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑOS APROBADOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(disenos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatAprobarDisenoSuccess(Object diseno, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO APROBADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatRechazarDisenoSuccess(Object diseno, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑO RECHAZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListDisenosAprobadosPorUsuarioResponse(List<?> disenos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑOS APROBADOS POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(disenos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListDisenosPendientesPorUsuarioResponse(List<?> disenos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISEÑOS PENDIENTES POR USUARIO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(disenos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListPlanesPagoResponse(List<?> planesPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLANES DE PAGO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(planesPago.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchPlanPagoSuccess(Object planPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLAN DE PAGO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchPlanPagoNotFound(Object identificador, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLAN DE PAGO NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró plan de pago: ").append(identificador).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertPlanPagoSuccess(Object planPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLAN DE PAGO INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdatePlanPagoSuccess(Object planPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLAN DE PAGO ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListPlanesPagoPorEstadoResponse(List<?> planesPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLANES DE PAGO POR ESTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(planesPago.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatTotalDeudaPendienteResponse(java.math.BigDecimal totalDeuda, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TOTAL DEUDA PENDIENTE\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(totalDeuda).append("\n");
+        return response.toString();
+    }
+
+    public String formatTotalPagadoResponse(java.math.BigDecimal totalPagado, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TOTAL PAGADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(totalPagado).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateDeudaTotalSuccess(Object planPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DEUDA TOTAL ACTUALIZADA\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatCalcularPorcentajePagoResponse(java.math.BigDecimal porcentaje, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PORCENTAJE DE PAGO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Porcentaje: ").append(porcentaje).append("%\n");
+        return response.toString();
+    }
+
+    public String formatCambiarEstadoSuccess(Object planPago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" ESTADO CAMBIADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListPagosResponse(List<?> pagos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PAGOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(pagos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchPagoSuccess(Object pago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PAGO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchPagoNotFound(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PAGO NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró pago con ID: ").append(id).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertPagoSuccess(Object pago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PAGO INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdatePagoSuccess(Object pago, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PAGO ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListPagosPorClienteResponse(List<?> pagos, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PAGOS POR CLIENTE\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(pagos.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatTotalPagadoPorClienteResponse(java.math.BigDecimal totalPagado, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" TOTAL PAGADO POR CLIENTE\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(totalPagado).append("\n");
+        return response.toString();
+    }
+
+    public String formatPlanPagoTienePagosResponse(boolean tienePagos, Long idPayPlan, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PLAN TIENE PAGOS\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Plan ID: ").append(idPayPlan).append(" | Tiene pagos: ").append(tienePagos).append("\n");
+        return response.toString();
+    }
+
+    public String formatContarPagosPorPlanPagoResponse(long cantidadPagos, Long idPayPlan, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" CANTIDAD DE PAGOS POR PLAN\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Plan ID: ").append(idPayPlan).append(" | Cantidad: ").append(cantidadPagos).append("\n");
+        return response.toString();
+    }
+
+    public String formatListMaterialesResponse(List<?> materiales, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIALES\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(materiales.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchMaterialNotFound(String nombre, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró material: ").append(nombre).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListMaterialesPorTipoResponse(List<?> materiales, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIALES POR TIPO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(materiales.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdatePrecioMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PRECIO DEL MATERIAL ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateStockMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" STOCK DEL MATERIAL ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatReducirStockMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" STOCK DEL MATERIAL REDUCIDO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatAumentarStockMaterialSuccess(Object material, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" STOCK DEL MATERIAL AUMENTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatVerificarDisponibilidadMaterialResponse(boolean disponible, String material, Integer cantidad, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" DISPONIBILIDAD DE MATERIAL\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Material: ").append(material).append(" | Cantidad: ").append(cantidad).append(" | Disponible: ").append(disponible).append("\n");
+        return response.toString();
+    }
+
+    public String formatListMaterialesProyectoResponse(List<?> materialesProyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIALES DE PROYECTO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(materialesProyecto.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchMaterialProyectoSuccess(Object materialProyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL PROYECTO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatSearchMaterialProyectoNotFound(Long id, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL PROYECTO NO ENCONTRADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("No se encontró material proyecto con ID: ").append(id).append("\n");
+        return response.toString();
+    }
+
+    public String formatInsertMaterialProyectoSuccess(Object materialProyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL PROYECTO INSERTADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatUpdateMaterialProyectoSuccess(Object materialProyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIAL PROYECTO ACTUALIZADO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        return response.toString();
+    }
+
+    public String formatListMaterialesPorProyectoResponse(List<?> materialesProyecto, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" MATERIALES POR PROYECTO\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(materialesProyecto.size()).append("\n");
+        return response.toString();
+    }
+
+    public String formatListProyectosPorMaterialResponse(List<?> proyectosMaterial, String command) {
+        StringBuilder response = new StringBuilder();
+        response.append(generateHeader(command));
+        response.append(" PROYECTOS POR MATERIAL\n");
+        response.append(MINI_SEPARATOR).append("\n");
+        response.append("Total: ").append(proyectosMaterial.size()).append("\n");
+        return response.toString();
+    }
 }

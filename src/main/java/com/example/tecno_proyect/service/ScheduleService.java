@@ -59,7 +59,7 @@ public class ScheduleService {
 
     // Buscar por proyecto
     public List<Schedule> buscarPorProyecto(String idProject) {
-        return scheduleRepository.findByIdProject(idProject);
+        return scheduleRepository.findByIdProject(Long.parseLong(idProject));
     }
 
     // Buscar por usuario
@@ -129,7 +129,7 @@ public class ScheduleService {
 
     // Buscar por proyecto y estado
     public List<Schedule> buscarPorProyectoYEstado(String idProject, String state) {
-        return scheduleRepository.findByIdProjectAndState(idProject, state);
+        return scheduleRepository.findByIdProjectAndState(Long.parseLong(idProject), state);
     }
 
     // Buscar por usuario y estado

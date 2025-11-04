@@ -34,7 +34,7 @@ public class MaterialProjectService {
      * Insertar nueva relación material-proyecto
      */
     public MaterialProject insertarMaterialProyecto(Integer quantity, Integer leftOver, String idProject, Long idMaterial) {
-        MaterialProject materialProject = new MaterialProject(quantity, leftOver, idProject, idMaterial);
+        MaterialProject materialProject = new MaterialProject(quantity, leftOver, Long.parseLong(idProject), idMaterial);
         return materialProjectRepository.save(materialProject);
     }
     
@@ -51,7 +51,7 @@ public class MaterialProjectService {
         MaterialProject materialProject = materialProyectoExistente.get();
         materialProject.setQuantity(quantity);
         materialProject.setLeftOver(leftOver);
-        materialProject.setIdProject(idProject);
+        materialProject.setIdProject(Long.parseLong(idProject));
         materialProject.setIdMaterial(idMaterial);
         
         return materialProjectRepository.save(materialProject);

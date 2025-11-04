@@ -1,7 +1,6 @@
 package com.example.tecno_proyect.service;
 
-import com.example.tecno_proyect.model.Persona;
-import com.example.tecno_proyect.model.Client;
+import com.example.tecno_proyect.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -430,8 +429,7 @@ public class CommandProcessor {
             return emailResponseService.formatErrorResponse("Error al buscar tareas pendientes: " + e.getMessage(), "TASKPEND");
         }
     }
-                    return emailResponseService.formatUnknownCommandResponse(command);
-            }
+
     // --- Métodos de cronogramas ---
     private String handleListarTodosLosCronogramas(String[] parameters) {
         try {
@@ -469,7 +467,7 @@ public class CommandProcessor {
                 java.time.LocalDate.parse(parameters[1]), // finalDate
                 Integer.parseInt(parameters[2]), // estimateDays
                 parameters[3], // state
-                parameters[4], // idProject
+                Long.parseLong(parameters[4]), // idProject
                 Long.parseLong(parameters[5])  // userId
             );
             Schedule nuevo = scheduleService.insertarCronograma(schedule);
@@ -490,7 +488,7 @@ public class CommandProcessor {
                 java.time.LocalDate.parse(parameters[2]), // finalDate
                 Integer.parseInt(parameters[3]), // estimateDays
                 parameters[4], // state
-                parameters[5], // idProject
+                Long.parseLong(parameters[5]), // idProject
                 Long.parseLong(parameters[6])  // userId
             );
             Schedule actualizado = scheduleService.actualizarCronograma(id, datos);
@@ -565,7 +563,7 @@ public class CommandProcessor {
                 parameters[2], // ubicacion
                 parameters[3], // estado
                 Long.parseLong(parameters[4]), // idCliente
-                parameters[5]  // idUsuario
+                Long.parseLong(parameters[5])  // idUsuario
             );
             return emailResponseService.formatInsertProyectoSuccess(proyecto, "INSPROY");
         } catch (Exception e) {
@@ -600,7 +598,7 @@ public class CommandProcessor {
                 parameters[2], // ubicacion
                 parameters[3], // estado
                 Long.parseLong(parameters[4]), // idCliente
-                parameters[5]  // idUsuario
+                Long.parseLong(parameters[5])  // idUsuario
             );
             return emailResponseService.formatUpdateProyectoSuccess(proyecto, "UPDPROY");
         } catch (Exception e) {
@@ -625,7 +623,7 @@ public class CommandProcessor {
             return emailResponseService.formatInsufficientParametersResponse("BUSPROYUSR", "BUSPROYUSR[\"idUsuario\"]");
         }
         try {
-            List<Project> proyectos = projectService.buscarProyectosPorUsuario(parameters[0]);
+            List<Project> proyectos = projectService.buscarProyectosPorUsuario(Long.parseLong(parameters[0]));
             return emailResponseService.formatListProyectosPorUsuarioResponse(proyectos, "BUSPROYUSR");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al buscar proyectos por usuario: " + e.getMessage(), "BUSPROYUSR");
@@ -650,11 +648,6 @@ public class CommandProcessor {
             return emailResponseService.formatEstadisticasProyectosResponse(estadisticas, "ESTPROY");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al obtener estadísticas de proyectos: " + e.getMessage(), "ESTPROY");
-        }
-    }
-
-        } catch (Exception e) {
-            return emailResponseService.formatErrorResponse(e.getMessage(), subject);
         }
     }
 
@@ -913,32 +906,6 @@ public class CommandProcessor {
             }
         }
 
-    private String handleInsertCliente(String[] parameters) {
-        // Debugging: log the parameters received
-        System.out.println("INSCLI - Parámetros recibidos: " + parameters.length);
-        for (int i = 0; i < parameters.length; i++) {
-            System.out.println("Parámetro " + i + ": [" + parameters[i] + "]");
-        }
-        
-        if (parameters.length < 4) {
-            return emailResponseService.formatInsufficientParametersResponse("INSCLI", 
-                "INSCLI[\"nombre\",\"email\",\"telefono\",\"direccion\"]");
-        }
-
-        try {
-            Client cliente = clientService.insertarCliente(
-                parameters[0], // nombre
-                parameters[1], // email
-                parameters[2], // teléfono
-                parameters[3]  // dirección
-            );
-
-            return emailResponseService.formatInsertClienteSuccess(cliente, "INSCLI");
-        } catch (Exception e) {
-            return emailResponseService.formatErrorResponse("Error al insertar cliente: " + e.getMessage(), "INSCLI");
-        }
-    }
-
     // --- Métodos de usuarios ---
     private String handleListarTodosLosUsuarios(String[] parameters) {
         try {
@@ -1005,7 +972,7 @@ public class CommandProcessor {
             return emailResponseService.formatInsufficientParametersResponse("UPDUSR", "UPDUSR[\"nombre\",\"email\",\"telefono\",\"direccion\",\"password\",\"rol\"]");
         }
         try {
-            User usuario = userService.actualizarUsuario(
+            User usuario = userService.actualizarUsuarioPorNombre(
                 parameters[0], // nombre
                 parameters[1], // email
                 parameters[2], // telefono
@@ -1025,7 +992,7 @@ public class CommandProcessor {
         }
         try {
             String nombre = parameters[0];
-            boolean eliminado = userService.eliminarUsuario(nombre);
+            boolean eliminado = userService.eliminarUsuarioPorNombre(nombre);
             if (eliminado) {
                 return emailResponseService.formatDeleteUsuarioSuccess(nombre, "DELUSR");
             } else {
@@ -1156,7 +1123,7 @@ public class CommandProcessor {
             return emailResponseService.formatInsufficientParametersResponse("BUSQUOTEUSR", "BUSQUOTEUSR[\"userId\"]");
         }
         try {
-            List<Quote> cotizaciones = quoteService.buscarCotizacionesPorUsuario(parameters[0]);
+            List<Quote> cotizaciones = quoteService.buscarCotizacionesPorUsuario(Long.parseLong(parameters[0]));
             return emailResponseService.formatListCotizacionesPorUsuarioResponse(cotizaciones, "BUSQUOTEUSR");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al buscar cotizaciones por usuario: " + e.getMessage(), "BUSQUOTEUSR");
@@ -1336,7 +1303,7 @@ public class CommandProcessor {
             return emailResponseService.formatInsufficientParametersResponse("BUSDESIGNUSR", "BUSDESIGNUSR[\"userId\"]");
         }
         try {
-            List<Design> disenos = designService.buscarDisenosPorUsuario(parameters[0]);
+            List<Design> disenos = designService.buscarDisenosPorUsuario(Long.parseLong(parameters[0]));
             return emailResponseService.formatListDisenosPorUsuarioResponse(disenos, "BUSDESIGNUSR");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al buscar diseños por usuario: " + e.getMessage(), "BUSDESIGNUSR");
@@ -1383,7 +1350,7 @@ public class CommandProcessor {
             return emailResponseService.formatInsufficientParametersResponse("DESIGNAPPRUSR", "DESIGNAPPRUSR[\"userId\"]");
         }
         try {
-            List<Design> disenos = designService.obtenerDisenosAprobadosPorUsuario(parameters[0]);
+            List<Design> disenos = designService.obtenerDisenosAprobadosPorUsuario(Long.parseLong(parameters[0]));
             return emailResponseService.formatListDisenosAprobadosPorUsuarioResponse(disenos, "DESIGNAPPRUSR");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al obtener diseños aprobados por usuario: " + e.getMessage(), "DESIGNAPPRUSR");
@@ -1395,7 +1362,7 @@ public class CommandProcessor {
             return emailResponseService.formatInsufficientParametersResponse("DESIGNPENDUSR", "DESIGNPENDUSR[\"userId\"]");
         }
         try {
-            List<Design> disenos = designService.obtenerDisenosPendientesPorUsuario(parameters[0]);
+            List<Design> disenos = designService.obtenerDisenosPendientesPorUsuario(Long.parseLong(parameters[0]));
             return emailResponseService.formatListDisenosPendientesPorUsuarioResponse(disenos, "DESIGNPENDUSR");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al obtener diseños pendientes por usuario: " + e.getMessage(), "DESIGNPENDUSR");
@@ -1748,7 +1715,7 @@ public class CommandProcessor {
         }
         try {
             java.math.BigDecimal nuevoPrecio = new java.math.BigDecimal(parameters[1]);
-            Material material = materialService.actualizarPrecioMaterial(parameters[0], nuevoPrecio);
+            Material material = materialService.actualizarPrecioMaterialPorNombre(parameters[0], nuevoPrecio);
             return emailResponseService.formatUpdatePrecioMaterialSuccess(material, "UPDMATPRECIO");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al actualizar precio de material: " + e.getMessage(), "UPDMATPRECIO");
@@ -1761,7 +1728,7 @@ public class CommandProcessor {
         }
         try {
             Integer nuevoStock = Integer.parseInt(parameters[1]);
-            Material material = materialService.actualizarStockMaterial(parameters[0], nuevoStock);
+            Material material = materialService.actualizarStockMaterialPorNombre(parameters[0], nuevoStock);
             return emailResponseService.formatUpdateStockMaterialSuccess(material, "UPDMATSTOCK");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al actualizar stock de material: " + e.getMessage(), "UPDMATSTOCK");
@@ -1774,7 +1741,7 @@ public class CommandProcessor {
         }
         try {
             Integer cantidad = Integer.parseInt(parameters[1]);
-            Material material = materialService.reducirStockMaterial(parameters[0], cantidad);
+            Material material = materialService.reducirStockMaterialPorNombre(parameters[0], cantidad);
             return emailResponseService.formatReducirStockMaterialSuccess(material, "REDMATSTOCK");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al reducir stock de material: " + e.getMessage(), "REDMATSTOCK");
@@ -1787,7 +1754,7 @@ public class CommandProcessor {
         }
         try {
             Integer cantidad = Integer.parseInt(parameters[1]);
-            Material material = materialService.aumentarStockMaterial(parameters[0], cantidad);
+            Material material = materialService.aumentarStockMaterialPorNombre(parameters[0], cantidad);
             return emailResponseService.formatAumentarStockMaterialSuccess(material, "AUMMATSTOCK");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al aumentar stock de material: " + e.getMessage(), "AUMMATSTOCK");
@@ -1800,7 +1767,7 @@ public class CommandProcessor {
         }
         try {
             Integer cantidadRequerida = Integer.parseInt(parameters[1]);
-            boolean disponible = materialService.verificarDisponibilidadMaterial(parameters[0], cantidadRequerida);
+            boolean disponible = materialService.verificarDisponibilidadMaterialPorNombre(parameters[0], cantidadRequerida);
             return emailResponseService.formatVerificarDisponibilidadMaterialResponse(disponible, parameters[0], cantidadRequerida, "VERMATDISP");
         } catch (Exception e) {
             return emailResponseService.formatErrorResponse("Error al verificar disponibilidad de material: " + e.getMessage(), "VERMATDISP");
@@ -1842,7 +1809,7 @@ public class CommandProcessor {
             MaterialProject materialProyecto = materialProjectService.insertarMaterialProyecto(
                 Integer.parseInt(parameters[0]), // quantity
                 Integer.parseInt(parameters[1]), // leftOver
-                Long.parseLong(parameters[2]), // idProject
+                parameters[2], // idProject
                 Long.parseLong(parameters[3])  // idMaterial
             );
             return emailResponseService.formatInsertMaterialProyectoSuccess(materialProyecto, "INSMATPROY");
@@ -1860,7 +1827,7 @@ public class CommandProcessor {
                 Long.parseLong(parameters[0]), // id
                 Integer.parseInt(parameters[1]), // quantity
                 Integer.parseInt(parameters[2]), // leftOver
-                Long.parseLong(parameters[3]), // idProject
+                parameters[3], // idProject
                 Long.parseLong(parameters[4])  // idMaterial
             );
             return emailResponseService.formatUpdateMaterialProyectoSuccess(materialProyecto, "UPDMATPROY");

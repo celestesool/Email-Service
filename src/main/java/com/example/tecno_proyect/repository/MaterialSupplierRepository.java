@@ -16,10 +16,10 @@ public interface MaterialSupplierRepository extends JpaRepository<MaterialSuppli
     List<MaterialSupplier> findByIdSupplier(String idSupplier);
     
     // Buscar por material
-    List<MaterialSupplier> findByIdMaterial(String idMaterial);
+    List<MaterialSupplier> findByIdMaterial(Long idMaterial);
     
     // Buscar por proveedor y material específico
-    List<MaterialSupplier> findByIdSupplierAndIdMaterial(String idSupplier, String idMaterial);
+    List<MaterialSupplier> findByIdSupplierAndIdMaterial(String idSupplier, Long idMaterial);
     
     // Buscar por rango de precios unitarios
     @Query("SELECT ms FROM MaterialSupplier ms WHERE ms.unitPrice BETWEEN :minPrice AND :maxPrice")

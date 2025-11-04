@@ -38,7 +38,7 @@ public class QuoteService {
                                    BigDecimal costFurniture, BigDecimal total, String state,
                                    Integer furnitureNumber, String comments, String idProject, Long userId) {
         Quote quote = new Quote(typeMetro, costMetro, quantityMetro, costFurniture, total, 
-                               state, furnitureNumber, comments, idProject, userId);
+                               state, furnitureNumber, comments, Long.parseLong(idProject), userId);
         return quoteRepository.save(quote);
     }
     
@@ -63,7 +63,7 @@ public class QuoteService {
         quote.setState(state);
         quote.setFurnitureNumber(furnitureNumber);
         quote.setComments(comments);
-        quote.setIdProject(idProject);
+        quote.setIdProject(Long.parseLong(idProject));
         quote.setUserId(userId);
         
         return quoteRepository.save(quote);
@@ -84,7 +84,7 @@ public class QuoteService {
      * Buscar cotizaciones por proyecto
      */
     public List<Quote> buscarCotizacionesPorProyecto(String idProject) {
-        return quoteRepository.findByIdProject(idProject);
+        return quoteRepository.findByIdProject(Long.parseLong(idProject));
     }
     
     /**
@@ -119,7 +119,7 @@ public class QuoteService {
      * Obtener total de cotizaciones aprobadas por proyecto
      */
     public BigDecimal obtenerTotalCotizacionesAprobadasPorProyecto(String idProject) {
-        BigDecimal total = quoteRepository.getTotalApprovedQuotesByProject(idProject);
+        BigDecimal total = quoteRepository.getTotalApprovedQuotesByProject(Long.parseLong(idProject));
         return total != null ? total : BigDecimal.ZERO;
     }
     

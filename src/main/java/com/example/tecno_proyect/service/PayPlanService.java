@@ -36,7 +36,7 @@ public class PayPlanService {
      * Buscar plan de pago por proyecto
      */
     public Optional<PayPlan> buscarPlanPagoPorProyecto(String idProject) {
-        return payPlanRepository.findByIdProject(idProject);
+        return payPlanRepository.findByIdProject(Long.parseLong(idProject));
     }
     
     /**
@@ -44,7 +44,7 @@ public class PayPlanService {
      */
     public PayPlan insertarPlanPago(String idProject, BigDecimal totalDebt, BigDecimal totalPayed, Integer numberDebt, 
                                    Integer numberPays, String state) {
-        PayPlan payPlan = new PayPlan(idProject, totalDebt, totalPayed, numberDebt, numberPays, state);
+        PayPlan payPlan = new PayPlan(Long.parseLong(idProject), totalDebt, totalPayed, numberDebt, numberPays, state);
         return payPlanRepository.save(payPlan);
     }
     
@@ -60,7 +60,7 @@ public class PayPlanService {
         }
         
         PayPlan payPlan = planExistente.get();
-        payPlan.setIdProject(idProject);
+        payPlan.setIdProject(Long.parseLong(idProject));
         payPlan.setTotalDebt(totalDebt);
         payPlan.setTotalPayed(totalPayed);
         payPlan.setNumberDebt(numberDebt);
